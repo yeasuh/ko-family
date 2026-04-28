@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA Family Trip — Food &amp; Sights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #2a2a2a;
+    --muted: #8a8a8a;
+    --line: #e8e8e8;
+    --accent: #a8c5e8;
+    --accent-deep: #5a8fc4;
+    --accent-soft: #eaf2fb;
+    --card: #ffffff;
+    --celiac: #2d6a4f;
+    --celiac-bg: #d8f3dc;
+    --celiac-friendly: #6c8e3f;
+    --celiac-friendly-bg: #eaf3d8;
+    --tourist: #8d6a00;
+    --tourist-bg: #fff3cd;
+    --notip: #2d4a6b;
+    --notip-bg: #dde6ef;
+    --tip: #6b6b6b;
+    --tip-bg: #f0f0f0;
+    --ayce: #4a3380;
+    --ayce-bg: #e6dff5;
+    --michelin: #b00020;
+    --michelin-bg: #fde0e4;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Space Grotesk', -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--serif); background: var(--bg); color: var(--ink); line-height: 1.55; padding: 0 0 4rem; font-weight: 400; }
+  header { padding: 3.5rem 1.5rem 2rem; text-align: center; border-bottom: 1px solid var(--line); }
+  h1 { font-family: var(--serif); font-size: 2.6rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.5rem; font-variation-settings: "opsz" 144; }
+  header p { font-family: var(--sans); color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 500; }
+  .mode-tabs { display: flex; justify-content: center; gap: 0.5rem; padding: 1rem; background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .mode-tabs button { font-family: var(--sans); background: transparent; border: 1px solid var(--line); padding: 0.55rem 1.4rem; border-radius: 0; font-size: 0.85rem; cursor: pointer; color: var(--ink); transition: all 0.15s; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+  .mode-tabs button:hover { background: var(--accent-soft); border-color: var(--accent-deep); }
+  .mode-tabs button.active { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .sub-tabs { display: flex; justify-content: center; gap: 0.4rem; padding: 0.75rem 1rem; background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 73px; z-index: 19; flex-wrap: wrap; }
+  .sub-tabs button { font-family: var(--sans); background: white; border: 1px solid var(--line); padding: 0.4rem 1rem; border-radius: 0; font-size: 0.75rem; cursor: pointer; color: var(--ink); transition: all 0.15s; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+  .sub-tabs button:hover { background: var(--accent-soft); }
+  .sub-tabs button.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .nbhd-nav { background: var(--bg); padding: 0.75rem 1rem; text-align: center; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--line); position: sticky; top: 130px; z-index: 18; }
+  .nbhd-nav a { font-family: var(--sans); display: inline-block; color: var(--ink); text-decoration: none; padding: 0.3rem 0.75rem; margin: 0 0.1rem; font-size: 0.75rem; border-radius: 0; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+  .nbhd-nav a:hover { background: var(--accent-soft); color: var(--accent-deep); }
+  main { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+  .view { display: none; } .view.active { display: block; }
+  section.nbhd { padding-top: 2.5rem; scroll-margin-top: 200px; }
+  h2 { font-family: var(--serif); font-size: 1.85rem; font-weight: 400; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; margin-bottom: 0.4rem; letter-spacing: -0.01em; font-variation-settings: "opsz" 100; }
+  .nbhd-blurb { font-family: var(--sans); color: var(--muted); margin-bottom: 1.5rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  h3.subhead { font-family: var(--sans); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 1.75rem 0 0.7rem; font-weight: 600; }
+  .place { background: var(--card); border: 1px solid var(--line); padding: 1.1rem 1.3rem; margin-bottom: 0.6rem; transition: border-color 0.15s; }
+  .place:hover { border-color: var(--accent-deep); }
+  .place-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
+  .place-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); flex: 1; min-width: 60%; letter-spacing: -0.01em; }
+  .place-name .star { color: var(--accent-deep); margin-left: 4px; }
+  .map-link { font-family: var(--sans); font-size: 0.7rem; color: var(--ink); text-decoration: none; border: 1px solid var(--line); padding: 4px 10px; white-space: nowrap; transition: all 0.15s; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+  .map-link:hover { background: var(--accent); border-color: var(--accent); }
+  .place-meta { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin-bottom: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+  .place-meta .price { font-weight: 700; color: var(--ink); }
+  .place-desc { font-family: var(--serif); font-size: 0.96rem; color: var(--ink-soft); line-height: 1.55; }
+  .place-note { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+  .place-note strong { color: var(--ink); font-weight: 600; }
+  .hours { font-family: var(--sans); font-size: 0.72rem; color: var(--ink-soft); margin-top: 0.5rem; }
+  .hours strong { color: var(--ink); font-weight: 600; }
+  .parking { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; font-style: italic; }
+  .parking strong { color: var(--ink-soft); font-style: normal; font-weight: 500; }
+  .tag { font-family: var(--sans); display: inline-block; font-size: 0.62rem; padding: 2px 8px; border-radius: 0; font-weight: 700; margin-right: 4px; text-transform: uppercase; letter-spacing: 0.06em; vertical-align: middle; }
+  .tag.celiac { background: var(--celiac-bg); color: var(--celiac); }
+  .tag.celiac-friendly { background: var(--celiac-friendly-bg); color: var(--celiac-friendly); }
+  .tag.tourist { background: var(--tourist-bg); color: var(--tourist); }
+  .tag.notip { background: var(--notip-bg); color: var(--notip); }
+  .tag.tip { background: var(--tip-bg); color: var(--tip); }
+  .tag.ayce { background: var(--ayce-bg); color: var(--ayce); }
+  .tag.michelin { background: var(--michelin-bg); color: var(--michelin); }
+  .legend { background: var(--accent-soft); border: 1px solid var(--accent); padding: 1.2rem 1.4rem; margin: 2rem 0 1rem; font-size: 0.88rem; }
+  .legend-title { font-family: var(--sans); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); font-weight: 700; margin-bottom: 0.7rem; }
+  .legend-row { font-family: var(--serif); padding: 4px 0; font-size: 0.88rem; }
+  .celiac-tip { background: var(--celiac-bg); border-left: 3px solid var(--celiac); padding: 1rem 1.25rem; margin: 1rem 0 2rem; font-size: 0.9rem; }
+  .celiac-tip strong { color: var(--celiac); font-weight: 600; }
+  .events-callout { background: var(--accent-soft); border-left: 3px solid var(--accent-deep); padding: 1rem 1.25rem; margin: 1rem 0 2rem; font-size: 0.9rem; }
+  .events-callout strong { color: var(--accent-deep); font-weight: 600; }
+  footer { font-family: var(--sans); text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 4rem; padding: 2rem 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.9rem; } h2 { font-size: 1.45rem; }
+    .place { padding: 0.95rem 1.1rem; }
+    .mode-tabs { padding: 0.75rem; }
+    .mode-tabs button { padding: 0.45rem 1.1rem; font-size: 0.8rem; }
+    .nbhd-nav { top: 122px; }
+    section.nbhd { scroll-margin-top: 190px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LA Family Trip</h1>
+  <p>Food &amp; Sights · June 30 – July 3</p>
+</header>
+
+<div class="mode-tabs">
+  <button class="active" data-mode="food">Food</button>
+  <button data-mode="free">Free Things</button>
+</div>
+
+<div class="view active" id="view-food">
+
+  <div class="sub-tabs">
+    <button class="active" data-sub="sitdown">Sit-down</button>
+    <button data-sub="fast">Fast / No-tip</button>
+    <button data-sub="dessert">Dessert</button>
+  </div>
+
+  <div class="nbhd-nav" id="nav-sitdown">
+    <a href="#sd-ktown">Ktown</a>
+    <a href="#sd-midcity">Mid-City</a>
+    <a href="#sd-sawtelle">Sawtelle</a>
+    <a href="#sd-westwood">UCLA/Westwood</a>
+    <a href="#sd-westside">Westside</a>
+    <a href="#sd-farther">Worth the drive</a>
+  </div>
+
+  <div class="nbhd-nav" id="nav-fast" style="display:none;">
+    <a href="#f-ktown">Ktown</a>
+    <a href="#f-midcity">Mid-City</a>
+    <a href="#f-sawtelle">Sawtelle</a>
+    <a href="#f-westwood">UCLA/Westwood</a>
+    <a href="#f-westside">Westside</a>
+    <a href="#f-dtla">DTLA</a>
+    <a href="#f-farther">Worth the drive</a>
+  </div>
+
+  <div class="nbhd-nav" id="nav-dessert" style="display:none;">
+    <a href="#d-sawtelle">Sawtelle</a>
+    <a href="#d-littletokyo">Little Tokyo</a>
+    <a href="#d-ktown">Ktown</a>
+    <a href="#d-westside">Westside</a>
+  </div>
+
+  <main>
+
+  <div class="sub-view sub-sitdown">
+
+    <div class="legend">
+      <div class="legend-title">Key</div>
+      <div class="legend-row"><span style="color: var(--accent-deep);">★</span> critic-recognized (Jonathan Gold legacy / LA Times / LA Taco / Michelin / community)</div>
+      <div class="legend-row"><span class="tag celiac">♿ Celiac-safe</span> dedicated 100% GF kitchen</div>
+      <div class="legend-row"><span class="tag celiac-friendly">♿ Celiac-friendly</span> naturally GF dishes available, ask staff</div>
+      <div class="legend-row"><span class="tag ayce">AYCE</span> all-you-can-eat</div>
+      <div class="legend-row"><span class="tag michelin">Michelin</span> Bib Gourmand or Star</div>
+      <div class="legend-row"><span class="tag tourist">Tourist</span> popular but maybe overrated</div>
+      <div class="legend-row"><span class="tag tip">Tip</span> / <span class="tag notip">No tip</span> · $ cheap · $$ mid · $$$ pricey</div>
+    </div>
+
+    <div class="celiac-tip">
+      <strong>For Jayden:</strong> Korean spicy soups + most marinades use wheat-based soy/gochujang. Naturally GF Korean dishes: <em>seolleongtang</em> (plain bone broth), <em>samgyetang</em> (ginseng chicken soup), plain <em>juk</em> (rice porridge), unmarinated KBBQ cuts, plain rice + non-spicy banchan. Pho rice noodles + plain broth are also naturally GF. Mexican corn tortillas (not flour) + grilled meats are typically GF. Dedicated GF spots tagged ♿.
+    </div>
+
+    <section class="nbhd" id="sd-ktown">
+      <h2>Koreatown</h2>
+      <p class="nbhd-blurb">Home base — soup, banchan, late-night.</p>
+
+      <h3 class="subhead">Soups, Stews &amp; Traditional</h3>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Yuk Dae Jang 육대장</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJNZaceXrHwoARKQidlIjlJQg" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.3★ · Korean soup</div>
+        <div class="place-desc">Specializes in yukgaejang, spicy beef brisket soup.</div>
+        <div class="place-note"><strong>Jayden:</strong> skip spicy soups (gochujang contains wheat).</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Small free lot + street.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Yuchun Restaurant <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJgX1sV4e4woARl4_cv0u7boA" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.0★ · Naengmyeon specialist</div>
+        <div class="place-desc">Naengmyeon (cold buckwheat noodle) specialist. Hot beef broth served on the side.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–9pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Free strip mall lot, fills at lunch.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Sulga House of Bone Soup</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJvQVq2aO4woARAYTV_gvgEIo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.6★ · Seolleongtang</div>
+        <div class="place-desc">Seolleongtang and oxtail soup. $12/bowl, generous portions.</div>
+        <div class="place-note"><strong>Jayden:</strong> plain seolleongtang is naturally GF.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 8am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Free small lot + street.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Hanbat Sul Lung Tang</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJo6-1QZq4woARerPD3BB1DXU" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.5★ · Seolleongtang</div>
+        <div class="place-desc">Long-running seolleongtang spot. Beef bone broth, no MSG.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 9am–9pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Free small lot + street, fills up fast at peak.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Buil Samgye Tang <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJb2pHSZm4woARBFsWtGJFGbs" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.6★ · Samgyetang</div>
+        <div class="place-desc">Samgyetang specialist — whole young chicken with rice, ginseng, jujube in herbal broth. Herbal tea served before meal. Profiled by LA Taco as the city's best samgyetang.</div>
+        <div class="place-note"><strong>Jayden:</strong> samgyetang is naturally GF.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–9pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Tough street parking. Park at Koreatown Galleria (free, 1 block) and walk.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Jun Won Dak <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJZ4HQtkK5woAREjxEKSU-gzE" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Michelin</span> · 4.9★ · 4-item menu</div>
+        <div class="place-desc">Four-item menu: samgyetang, black cod (eun-daegu), dakdoritang, fermented radish. Two dine-in tables — call ahead.</div>
+        <div class="place-note"><strong>Jayden:</strong> samgyetang and plain black cod are naturally GF. Confirm prep with owner.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–7pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Street only, very limited.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Olympic Restaurant</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJLcGCfZvHwoAR2oK8GLqDR5E" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.4★ · Cheonggukjang specialist</div>
+        <div class="place-desc">Cheonggukjang (fermented soybean stew) specialist — pungent and adventurous. Also famous for galbi-jjim. Korean-only menu, homey, small dining room. Different from Olympic Noodle.</div>
+        <div class="place-note"><strong>Jayden:</strong> cheonggukjang and plain stews can be GF. Skip galbi marinade.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Fri 11am–7pm, Sat 11am–4pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Free lot outside.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Yetgol</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJtYHNA324woARHuZRiwXxAfM" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 3.8★ · Kimchi jjigae · ~$38/pp</div>
+        <div class="place-desc">Authentic homey Korean. Banchan-heavy. Fran's favorite kimchi jjigae. Group-friendly portions, English menu available. Aunties run the kitchen.</div>
+        <div class="place-note"><strong>Jayden:</strong> banchan-heavy meals are mostly GF — skip jjigae stews (gochujang) and noodles.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Fri 11am–2pm + 4–9pm, Sat–Sun 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Strip mall lot, can fill up.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Hyun Poong Gomtang</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJB37l_Zi4woARhHm2y9GgyYU" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.0★ · Cheap gomtang specialist</div>
+        <div class="place-desc">Hole-in-the-wall pork gukbap and gomtang specialist. Old-school Korean-Korean — not Americanized. Kimchi jjim with sardines, nakji galbi jjim (octopus + beef rib soup), oxtail. Ask for salt to season.</div>
+        <div class="place-note"><strong>Jayden:</strong> plain gomtang is naturally GF.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 10am–3pm + 5–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Tight narrow spaces, street parking.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Pollo a la Brasa <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJy7zNpMi5woARzzZwdauukV0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.2★ · Peruvian rotisserie</div>
+        <div class="place-desc">Wood-fired Peruvian rotisserie chicken. Crispy thin skin, juicy meat. Comes with green sauce (spicy), salad, fries, beans. 30-min wait common.</div>
+        <div class="place-note"><strong>Jayden:</strong> plain chicken + sides are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Mon, Wed–Fri 11am–7pm, Sat–Sun 11am–8pm (closed Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Tough — almost none on-site, street parking only.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Jook Hyang</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJHXCbl1W5woAR6xRN2NmuHLI" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.4★ · Korean porridge</div>
+        <div class="place-desc">Juk specialist — pine mushroom porridge, abalone porridge, lotus leaf rice.</div>
+        <div class="place-note"><strong>Jayden:</strong> plain rice porridge is naturally GF.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 9am–9pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Validated lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Jinsol Gukbap 8th</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJFxmfnky5woARnRsnbDCNRSg" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.8★ · Gukbap, bossam</div>
+        <div class="place-desc">Pork and spicy beef gukbap, bossam, leek pancake. Group-friendly portions. Featured in National Geographic for its 24-hour pork soup.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 24 hours</div>
+        <div class="parking"><strong>Parking:</strong> Validated lot behind restaurant.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Olympic Noodle</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJq4VCnoy4woARnYFop4S2BCw" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · 4.3★ · Handmade noodles + dumplings</div>
+        <div class="place-desc">Handmade kalguksu, dumpling soup, kimchi noodle, mudfish soup, red bean noodle soup. Different from Olympic Restaurant.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–8pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Free small lot + street.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Hangari Kalguksu <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJx5nRNIK4woARACjYThjJXB0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.4★ · Handmade kalguksu</div>
+        <div class="place-desc">Handmade noodle specialist. Clam kalguksu (light anchovy broth with clams, zucchini, kabocha) and chicken kalguksu (half chicken, dates, onions). Bossam tender, no smell. Hot stone bibimbap. Long lines.</div>
+        <div class="place-note"><strong>Jayden:</strong> kalguksu noodles are wheat — skip noodle dishes. Bibimbap is OK if no soy sauce.</div>
+        <div class="hours"><strong>Hours:</strong> Mon, Wed–Sun 10am–9pm (10:30pm Th–Sat) (closed Tue)</div>
+        <div class="parking"><strong>Parking:</strong> $5 paid lot — limited.</div>
+      </div>
+
+      <h3 class="subhead">Bossam &amp; Pot Rice</h3>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Kobawoo House <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ0__2bXnHwoARF2OG9wa2ycY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.5★ · Bossam · since 1983</div>
+        <div class="place-desc">Bossam specialist (open since the 80s). Pork belly with wraps and sauces. Mung bean pancake (bindae tteok) and seafood pancake also strong. Long-standing Jonathan Gold favorite, cited in National Geographic.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sun 11am–10pm (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Free small lot + street. Lot fills fast at dinner — Waymo recommended weekends.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Borit Gogae</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJxR3XIU65woARU0KuUnJ77X0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · 4.4★ · Set menu $35/pp · 2+ ppl</div>
+        <div class="place-desc">Traditional rural Korean set menu with barley rice and extensive banchan. Two-person minimum.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm (10pm Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Validated lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Damsot</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJDzKpzM_HwoARhbf_EHqyAUM" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.7★ · Korean pot rice</div>
+        <div class="place-desc">First US location of Seoul chain. Sot bap (individually pressure-cooked pot rice). Pork belly version is the main.</div>
+        <div class="hours"><strong>Hours:</strong> Mon, Wed–Sun 11am–9pm (closed Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Validated lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">HanEuem by Chef Kang</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJH6UtMM-5woARoJm_a__qs98" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · 4.4★ · Premium Korean</div>
+        <div class="place-desc">Premium Korean. Specialty: raw crab (ganjang gejang). Banchan-focused.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11:30am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Valet ~$8.</div>
+      </div>
+
+      <h3 class="subhead">Specialty &amp; AYCE</h3>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tofu Chon LA</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJIYZNMSa5woAR1Q17ymq4loo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 5.0★ · Soon tofu specialist</div>
+        <div class="place-desc">Soon tofu (sundubu) specialist — silky soft tofu, rich spicy broth. Also: marinated crab (yangnyeom gejang), beef short rib combos, seafood pancakes, fried pork cutlet. New LA location of Ontario's spot.</div>
+        <div class="place-note"><strong>Jayden:</strong> sundubu often has wheat in chili paste, ask staff.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–11:30pm</div>
+        <div class="parking"><strong>Parking:</strong> Strip mall lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Sun Ha Jang</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJEzmmmIy4woAREJ3P86mNNFA" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.1★ · Duck Korean BBQ only</div>
+        <div class="place-desc">Duck-only Korean BBQ. Cooked in duck fat with vegetable salads, kimchi, salt/pepper or hot sauce dip. After the duck, they pour multigrain rice into the rendered fat for fried rice. Closes early — go before 8pm.</div>
+        <div class="place-note"><strong>Jayden:</strong> plain duck + salt dip is GF; skip soy-based sauces.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sat 4–9pm (closed Sun–Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Free strip mall lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Dha Rae Oak</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJE4V_cn24woARWMvbbXPqXgw" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.1★ · Duck specialist</div>
+        <div class="place-desc">4-hour clay pot roasted duck stuffed with purple rice, herbs, pumpkin seeds. Call at least 4 hours ahead. Also serves smoked duck and grilled duck.</div>
+        <div class="place-note"><strong>Jayden:</strong> roasted duck and rice are GF. Confirm sauces with staff.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Lot behind restaurant. Easier: park at Koreatown Galleria (free, covered) and walk.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Pigya</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJcSCQhYi5woAR7XmZlhq2fpg" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.3★ · Pork BBQ</div>
+        <div class="place-desc">Pork BBQ specialist (formerly Honey Pig). Servers grill the meat for you. Pigya tasting menu includes steamed egg, kimchi fried rice, hangover ramen.</div>
+        <div class="place-note"><strong>Jayden:</strong> stick to unmarinated cuts only.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 5pm–2am</div>
+        <div class="parking"><strong>Parking:</strong> Tough street parking. Waymo recommended.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Ahgassi Gopchang</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJTcRmtpy4woARKJQw5y0HKoI" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.4★ · Gopchang BBQ · ~$50/pp</div>
+        <div class="place-desc">Beef intestine (gopchang) BBQ specialist. K-pop celebrity signatures on the walls. Servers grill the meat. 30-min wait common on weekends.</div>
+        <div class="place-note"><strong>Jayden:</strong> stick to unmarinated cuts only.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 5pm–2am</div>
+        <div class="parking"><strong>Parking:</strong> Paid lot ~$5. Tight area.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Eighth Street Soondae 8가순대 <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJhfIMh53HwoARUuK2yRaSGCE" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.4★ · Soondae specialist</div>
+        <div class="place-desc">Koreatown's premier soondae spot since the '90s. Soondae combo for two-three people: blood sausage, poached heart, liver, tongue, beefy soup, banchan. Dip in salt, salted shrimp, or spicy soybean paste.</div>
+        <div class="place-note"><strong>Jayden:</strong> soondae uses rice + glass noodles (typically GF) — confirm casing.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 9am–10pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Free strip mall lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Seogwan by Yellowcow KBBQ</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJPXI39Zu5woARWsiJAuXL92k" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.3★ · KBBQ + cold noodles</div>
+        <div class="place-desc">Ktown location of Yellow Cow. Premium cuts. Cold noodles also on menu.</div>
+        <div class="place-note"><strong>Jayden:</strong> order unmarinated cuts only (galbi marinade contains wheat).</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm (11pm Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Validated lot ~$3.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Hae Jang Chon</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJqc1-Q5u4woARAzOO1E824cY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag ayce">AYCE</span> · 4.5★ · KBBQ · ~$44/pp</div>
+        <div class="place-desc">Premium AYCE KBBQ. Beef belly, bulgogi, brisket, pork belly. 3,400+ reviews. Bigger Korean BBQ feel than typical Westside AYCE.</div>
+        <div class="place-note"><strong>Jayden:</strong> stick to unmarinated cuts only.</div>
+        <div class="hours"><strong>Hours:</strong> Mon, Wed–Sun 11:30am–11pm (closed Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Tough street parking on weekends. Waymo recommended.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Seoul Soul BBQ</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJr17x7qC5woARZHDIBkStMtE" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag ayce">AYCE</span> · 4.6★ · KBBQ</div>
+        <div class="place-desc">Tiered AYCE pricing $31.99–$57.99. Premium tier includes Woodae galbi and seasoned beef oxtail (rare cut). Lunch special $25.99 weekdays. Wagyu options at top tier.</div>
+        <div class="place-note"><strong>Jayden:</strong> stick to unmarinated cuts only.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–1am</div>
+        <div class="parking"><strong>Parking:</strong> Large lot, easy.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Shabuya</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJO0XoWZjHwoARcnkNKTFjpG4" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag ayce">AYCE</span> · 4.3★ · Japanese shabu-shabu · ~$45/pp</div>
+        <div class="place-desc">Japanese AYCE hot pot. Wide selection of meats, seafood balls, vegetables, noodles, sauce bar. QR-code digital ordering. Fried egg rolls and dumplings on the side menu.</div>
+        <div class="place-note"><strong>Jayden:</strong> ask for plain broth + GF dipping options.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11:30am–10:30pm</div>
+        <div class="parking"><strong>Parking:</strong> Valet $2.</div>
+      </div>
+
+      <h3 class="subhead">Other</h3>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Liu's Cafe <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJRaosTfa5woAR4wOTRcJfhog" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.5★ · Taiwanese</div>
+        <div class="place-desc">Taiwanese classics. Beef noodle soup, braised pork belly rice, Chiayi chicken rice, sesame cold noodles, spicy wontons. HK-style French toast (dine-in only) — crispy, donut-meets-French-toast texture. Counter ordering, communal seating.</div>
+        <div class="place-note"><strong>Jayden:</strong> braised pork belly rice + plain rice dishes are GF. Skip noodle bowls.</div>
+        <div class="hours"><strong>Hours:</strong> Wed–Sun 11am–9pm (closed Mon–Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Tough — street parking only.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Rice Chicken <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJO35y1X7HwoARHwGc55_2cEo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac">♿ Celiac-safe</span> · 4.8★ · 100% GF Korean fried chicken</div>
+        <div class="place-desc">100% GF Korean fried chicken made with rice flour batter.</div>
+        <div class="place-note"><strong>Jayden:</strong> dedicated GF kitchen.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Tue, Thu–Sun 11am–9pm (closed Wed)</div>
+        <div class="parking"><strong>Parking:</strong> Free small lot + street.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="sd-midcity">
+      <h2>Mid-City / Hollywood / Echo Park</h2>
+      <p class="nbhd-blurb">Between Ktown and the Westside.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Honey Hi <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJe1OEhhzHwoARgvlgRluHI7U" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac">♿ Celiac-safe</span> · 4.4★ · 100% GF brunch</div>
+        <div class="place-desc">100% gluten-free brunch. Dedicated kitchen. GF bread sourced from SF. Breakfast sandwich and persimmon ricotta toast on the menu.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 9am–4pm</div>
+        <div class="parking"><strong>Parking:</strong> Street only — Echo Park gets crowded weekends. Waymo recommended Sat/Sun.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Levant Bistro + Bake Shop <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJh_xjtFbHwoARsgRE88XMkeY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac">♿ Celiac-safe</span> · 4.7★ · 100% GF Lebanese</div>
+        <div class="place-desc">100% gluten-free Lebanese — including the beer. Manoush, shawarma, knafeh, sambousek. Free parking out front.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sat 10am–9pm, Sun 10am–4pm (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Free lot out front (limited) + side street parking.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Bé Ù <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJOURM7kPHwoARxpS9UJn3GIw" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.7★ · Vietnamese</div>
+        <div class="place-desc">Vietnamese street food and banh mi. Lemongrass chicken and pork banh mi, salt &amp; pepper fried oyster mushrooms, sparkling limeade. Known for community pay-what-you-can bowls.</div>
+        <div class="place-note"><strong>Jayden:</strong> rice plates, fresh rolls (rice paper), pho are GF. Skip banh mi (bread).</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sun 11am–7pm (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Street only, usually findable.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Luv2Eat Thai Bistro <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJice5PyW_woARfsR5aDz03K0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Michelin</span> · 4.5★ · Southern Thai</div>
+        <div class="place-desc">Authentic Southern Thai. Crab fried rice, drunken noodles, kuakling, moo ping. Bold spice levels (no Americanization). Has held Michelin recognition.</div>
+        <div class="place-note"><strong>Jayden:</strong> rice dishes + grilled meats are GF. Skip noodle bowls and dishes with soy sauce.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Strip mall lot — busy at dinner. Some street.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Mae Malai Thai House of Noodles <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJO3gbprC_woARmkeOlkdmYKY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.6★ · Thai noodles</div>
+        <div class="place-desc">In Thai Town. Boat noodles (signature), Tom Yum noodles (with coconut/lime balance), Northern Thai sausage with peanuts/ginger/Thai chilies, dry tom yum, kao soi (coconut chicken curry), poached + dipped beef. Bill Addison favored.</div>
+        <div class="place-note"><strong>Jayden:</strong> rice noodle pho and boat noodles can be GF — confirm broth has no wheat additives.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11:30am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Free plaza parking lot (above + underground).</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Lalibela <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJQ2hu7xW5woARDzFGVM33-qA" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.5★ · Ethiopian</div>
+        <div class="place-desc">Traditional Ethiopian. Main combo platter to sample everything. Mango and avocado smoothies. Authentic decor. Eat-with-your-hands using injera bread.</div>
+        <div class="place-note"><strong>Jayden:</strong> injera is teff (GF) — but cross-contamination is possible, ask staff. Many stews are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm (9:30pm Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Free 2hr block parking nearby.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Kismet <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJD1Q7U6zAwoAR5-VymMH76V0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag michelin">Bib Gourmand</span> · 4.3★ · Mediterranean</div>
+        <div class="place-desc">Hollywood Mediterranean. Braised chicken with creamy pastries (signature), tadhig (Persian crispy rice), fried cauliflower, crispy potatoes, cardamom dessert. Reservations needed (no-show fee). Cookbook for sale.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 5pm–9pm (10pm Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Tough street. Don't walk alone if parked far — area gets sketchy.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tsubaki <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJKzmylv3GwoARATbBpfkfDmI" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.4★ · Japanese izakaya</div>
+        <div class="place-desc">Echo Park izakaya. Yakitori (chicken oysters with yuzu, cartilage, wings), scallop skewers, clams, Caesar salad, yaki onigiri, hojicha soft serve. Small portions designed for grazing — order 3+. Dinner only.</div>
+        <div class="place-note"><strong>Jayden:</strong> grilled skewers + rice balls are GF. Skip noodle dishes.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 5pm–9pm (10pm Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Tough street parking. Waymo recommended.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Rasarumah <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ5fd-NQDHwoARKiTGuaNIeco" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag michelin">Bib Gourmand</span> · 4.5★ · Malaysian · dinner only</div>
+        <div class="place-desc">Filipinotown Chinese-Malaysian. Char kway teow, beef rendang, pork jowl satay, fried Hainan chicken, mushroom skewers, beef cheeks. House of Flavors. Cendol sundae for dessert. From the Pearl River Deli chef.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 5pm–9pm (10pm Tue–Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Tough street parking on Beverly.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Dos Amantes</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJO_NPYNe5woARmSvG8hCeYWM" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 5.0★ · Mexican seafood</div>
+        <div class="place-desc">Mexican seafood — short rib tacos, baja fish tacos, ceviche, scallop aguachile, oysters. Fresh seafood display. Holbox-quality at less crowded volume.</div>
+        <div class="place-note"><strong>Jayden:</strong> corn tortillas + ceviche/aguachile are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sun 11am–10pm (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Street parking on 3rd St. Metered, paid until 8pm.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="sd-sawtelle">
+      <h2>Sawtelle / Japantown</h2>
+      <p class="nbhd-blurb">Westside Japanese strip.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tsujita LA Annex <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ7clRHnW7woAR1Eg8yTdJ3I8" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.5★ · Tonkotsu ramen</div>
+        <div class="place-desc">Spicy pork broth tonkotsu ramen. Sister location to original Tsujita next door. Long-standing critic favorite for LA ramen.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking. Waymo recommended at dinner.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tsujita LA Artisan Noodles <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJgd1I33S7woARH3QGuAix6fU" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.5★ · Tsukemen</div>
+        <div class="place-desc">Tsukemen specialist (cold dipping noodles). Standard prep: squeeze lime, dilute broth at end.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking. Waymo recommended at dinner.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Chinchikurin Sawtelle</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJhRR7K3W7woARG7XadyOBXoo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.5★ · Okonomiyaki</div>
+        <div class="place-desc">Hiroshima-style okonomiyaki cooked at the bar.</div>
+        <div class="hours"><strong>Hours:</strong> Mon, Wed–Sun 5pm–10pm (closed Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking. Waymo recommended at dinner.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Torisoba Sumiya</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ01Bl2wi7woARaxS9S4zpxKQ" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.5★ · Chicken ramen</div>
+        <div class="place-desc">Charcoal-grilled chicken with chicken broth ramen. Free upgrade to large noodles.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking. Waymo recommended at dinner.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Sun Nong Dan Sawtelle</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJaxUXCX-7woARtutwskixZxo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag tourist">Tourist</span> · 4.9★ · Galbi jjim</div>
+        <div class="place-desc">Galbi jjim with flame presentation. Ktown has better Korean.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 24 hours</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking. Waymo recommended.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Nong Lá Vietnamese Cafe</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ11DV3nS7woARMvyq3uUFb5k" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.3★ · Vietnamese</div>
+        <div class="place-desc">Pho, banh mi, spring rolls. Veggie pho available.</div>
+        <div class="place-note"><strong>Jayden:</strong> rice noodle pho is GF — confirm broth.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11:30am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="sd-westwood">
+      <h2>UCLA / Westwood Village</h2>
+      <p class="nbhd-blurb">Walking distance from Royce Hall.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Plateia <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJZ0OBs4i8woART8dq4oGV-e4" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.3★ · Mediterranean · ON UCLA campus</div>
+        <div class="place-desc">Mediterranean restaurant on UCLA campus, across from Ackerman Union. Lamb pita with Reggiano fries. Patio seating.</div>
+        <div class="place-note">Does not accept tips. Reservations recommended. <strong>Jayden:</strong> Mediterranean has GF options — ask staff.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–10pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> UCLA visitor lots ~$15/day. Park once, walk campus.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Mr. Noodle</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ_TzALNq9woAR1tt5G0l4qM8" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.3★ · Thai/Chinese</div>
+        <div class="place-desc">Thai/Chinese. Wonton egg noodles, glass noodle pad thai (secret menu), garlic string bean chicken.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Westwood Village garages ~$4/hr. Tough street.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Happy Panda Hot Pot</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJk4rRiG-9woAR7E7n4jO7pqo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.2★ · Individual hot pot</div>
+        <div class="place-desc">Individual hot pots, mobile ordering. Soup bases include sauerkraut lamb, golden beef, mushroom. Adjustable spice.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11:30am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Westwood Village garages ~$4/hr.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="sd-westside">
+      <h2>Westside (Santa Monica / Venice / Culver)</h2>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Shojin <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJQ5t7EGa6woARF68rhqYIX5k" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac">♿ Celiac-safe</span> · 4.5★ · 100% vegan/GF Japanese</div>
+        <div class="place-desc">100% vegan + 100% gluten-free Japanese. Revolution Ramen, Lion's Mane karaage. Reservations recommended.</div>
+        <div class="place-note"><strong>Jayden:</strong> dedicated GF kitchen, fully safe.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Tue, Thu–Sun 12pm–10pm (closed Wed)</div>
+        <div class="parking"><strong>Parking:</strong> Free mall lot at Mitsuwa Plaza.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Hey Sunshine Kitchen</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJG0TZir67woARAKg0pAggR9o" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.9★ · Vegan · Culver City</div>
+        <div class="place-desc">100% vegan with explicit GF labeling on menu. Jackfruit carnitas tacos, build-your-own bowls, chickpea nuggets, vegan chicken sandwich.</div>
+        <div class="place-note"><strong>Jayden:</strong> labels GF clearly, but verify cross-contamination with staff.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough street parking.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Bun &amp; Mi <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJp_9w9QelwoARKMJT06js0dc" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.8★ · Vietnamese</div>
+        <div class="place-desc">Banh mi and pho on Montana Ave. Owner-operated. Authentic baguettes flown in.</div>
+        <div class="place-note"><strong>Jayden:</strong> rice noodle pho is GF — skip banh mi (bread).</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Fri 11:30am–8pm, Sat 11:30am–3pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Metered street on Montana Ave. Free after 6pm + Sundays.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Jade Rabbit</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJURp3JDm7woAR02pSZHrsFc0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.6★ · Chinese fusion</div>
+        <div class="place-desc">Modern Chinese on Santa Monica Blvd. Mango orange chicken, kale, vegan options. Menu labels GF/vegan.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–9:30pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Tough street parking.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="sd-farther">
+      <h2>Worth the Drive</h2>
+      <p class="nbhd-blurb">Further but worth the trip.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Phởholic <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJL7gSNrYn3YARy0aLehxw2mo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.4★ · Vietnamese pho · Westminster</div>
+        <div class="place-desc">Southern Vietnamese-style pho. ~45 min from central LA. Hacienda Heights branch is closer (~30 min). Vietnamese diaspora gold standard.</div>
+        <div class="place-note"><strong>Jayden:</strong> rice noodle pho is naturally GF — confirm broth has no wheat additives.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 9am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Free strip mall lot at Westminster location.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Pizza Boy</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ5w0DQg7BwoARvOhoaa6qVEk" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac">♿ Celiac-safe</span> · 4.6★ · GF pizza · Glendale</div>
+        <div class="place-desc">Dedicated GF pizza. Broccoli crust option. ~20 min from central LA.</div>
+        <div class="place-note"><strong>Jayden:</strong> dedicated GF kitchen.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Free strip mall lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Carnes Asadas Pancho Lopez <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJU5QfL6LHwoARElU2Bdi-hLY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.5★ · Guadalajara-style Mexican</div>
+        <div class="place-desc">Carne en su jugo (signature) — meat stew with onions and cilantro, with handmade tortillas on side. Torta ahogada, beef barbacoa, chilaquiles, café de olla. Two Bib Gourmand wins. ~15 min from DTLA.</div>
+        <div class="place-note"><strong>Jayden:</strong> handmade corn tortillas + grilled meats are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sun morning–afternoon hours (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Street parking only.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Moo's Craft Barbecue <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ3fzkWgzPwoARuBLCxTcdUOY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.3★ · BBQ</div>
+        <div class="place-desc">Texas-style BBQ. Brisket (top-tier — compared to Franklin's Austin), pork ribs, jalapeño cheddar sausage, kimchi fried rice (Korean-American twist). Beef ribs Saturday only. Burger highly rated. Arrive 30 min before opening to skip lines.</div>
+        <div class="place-note"><strong>Jayden:</strong> meats and sides are mostly GF — skip bread and Mac &amp; cheese.</div>
+        <div class="hours"><strong>Hours:</strong> Thu–Sun 11am–7pm (closed Mon–Wed)</div>
+        <div class="parking"><strong>Parking:</strong> Street parking on Broadway.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="sub-view sub-fast" style="display:none;">
+
+    <div class="celiac-tip">
+      <strong>Best $/value for the family.</strong> Food halls let everyone pick their own. Bunsik counters are cheap and walk-in/walk-out.
+    </div>
+
+    <section class="nbhd" id="f-ktown">
+      <h2>Koreatown</h2>
+      <p class="nbhd-blurb">Multiple food halls in shopping malls.</p>
+
+      <h3 class="subhead">Food Halls</h3>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Koreatown Galleria Food Court <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJS5oDO7TIwoAR6iaTbpCox-c" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.3★ · 3rd floor</div>
+        <div class="place-desc">Galbitang specialist plus kimbap, japchae, jjajangmyeon stalls. Galleria Tonkatsu is in the same hall.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 9am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Free covered garage with validation. Best parking strategy in Ktown.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Koreatown Plaza Food Court</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJr_ve94a4woARIeEMGLtu5zA" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.3★ · with H Mart</div>
+        <div class="place-desc">Multiple stalls + H Mart. Pho, Korean, Japanese options. K-TOWN RESTAURANT inside (4.8★) does bulgogi rose pasta.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 10am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Free garage with validation.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">H Mart LA City Center Food Court</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJB_KqPSXHwoAR_57KNYy9_aY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.0★</div>
+        <div class="place-desc">H Mart with attached food court.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 9am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Free garage with validation.</div>
+      </div>
+
+      <h3 class="subhead">Bunsik / Kimbap</h3>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Seoul Market Eatery 서울분식</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJBbtk76a5woARTCkndEnvwSc" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.4★ · Korean street food</div>
+        <div class="place-desc">Tteokbokki, Korean fried chicken (sweet &amp; spicy or soy), kimbap. Three portion sizes.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 10am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Free strip mall lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">THE KIMBAP — TOGO ONLY</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJvyCCkpm4woARmx1x3Dn8FbA" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.4★</div>
+        <div class="place-desc">Fresh kimbap, takeout only. Cream cheese + anchovy and avocado rolls available.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sun 9am–6pm (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Street + small lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Kimbap Paradise</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJr_2PuGTHwoARB1pkGENI5lw" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.0★</div>
+        <div class="place-desc">Kimbap, fried shrimp, bulgogi. Open late.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 8am–midnight</div>
+        <div class="parking"><strong>Parking:</strong> Free strip mall lot.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="f-midcity">
+      <h2>Mid-City</h2>
+      <p class="nbhd-blurb">3rd &amp; Fairfax area.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">The Original Farmers Market <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJmeuOVTC5woARRgUknn4XqXE" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · 4.6★ · since 1934</div>
+        <div class="place-desc">Multi-cuisine food hall. Brazilian, sushi, gumbo, kettle corn, fresh juices, fresh seafood (Monsieur Marcel). Adjacent to The Grove. Free trolley between them.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 9am–9pm, Sun 10am–8pm</div>
+        <div class="parking"><strong>Parking:</strong> Free first 2 hours w/ validation, then ~$4/hr.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Sumac Modern Street Food</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJSyzvW6G5woARS8lYRJwik9U" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · 4.5★ · Mediterranean</div>
+        <div class="place-desc">Counter-order Mediterranean. Burgers, meatballs over rice, vegetarian options.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–1am</div>
+        <div class="parking"><strong>Parking:</strong> Street only on Wilshire.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">The Grain Cafe</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ8yz-7PW4woARqSQ7R2-gM9Y" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.6★ · Vegan</div>
+        <div class="place-desc">100% vegan with extensive GF options. GF pumpkin pancakes, tofu scramble, hash browns, chili con chorizo.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 8am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Street only.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="f-sawtelle">
+      <h2>Sawtelle</h2>
+      <p class="nbhd-blurb">Quick spots within the strip.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tenkatori Sawtelle <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJdzaexZC7woARZ-CpnQWHeQQ" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac">♿ Celiac-safe</span> · 4.6★ · GF Japanese fried chicken</div>
+        <div class="place-desc">Located above Daiso. Dedicated GF and soy-free karaage. Yuzu aioli sauce.</div>
+        <div class="place-note"><strong>Jayden:</strong> dedicated GF kitchen.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Daiso lot below building (validate). Otherwise tough Sawtelle street.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Marugame Udon</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJYWl55nS7woARHFfpa7Xk_Ys" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.5★ · Udon counter</div>
+        <div class="place-desc">Fresh udon noodles made on-site. Cafeteria-style tempura bar.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tigawok Mini Bowls</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJt0TKFaC7woARVXwpIoR83zo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.6★ · Robot wok Chinese</div>
+        <div class="place-desc">Mini bowl Chinese — robot woks stir-fry custom orders. Inside One Westside complex.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Free One Westside garage.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="f-westwood">
+      <h2>UCLA / Westwood Village</h2>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Plateia (campus)</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJZ0OBs4i8woART8dq4oGV-e4" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.3★ · Mediterranean</div>
+        <div class="place-desc">On UCLA campus. No tipping policy. See sit-down listing for full details.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–10pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> UCLA visitor lots ~$15/day.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Gushi</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJwzOdg4O8woARgDxTE5yzRn4" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.2★ · Korean fast-casual</div>
+        <div class="place-desc">Korean takeout. Rib plates, kimchi fried rice, oden kimbap. No restrooms.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Westwood Village garages ~$4/hr.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">In-N-Out Westwood</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJKZm9foS8woAR4oa_Lf37xIQ" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.5★ · Classic LA</div>
+        <div class="place-desc">Closest In-N-Out to Westside/UCLA family. Animal style fries, milkshakes. Drive-thru is confusing — use the back alleyway entrance.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 10:30am–1am (1:30am Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Small lot, busy. Drive-thru works.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="f-westside">
+      <h2>Westside</h2>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Mitsuwa Marketplace <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJYwnvAFy6woARguL8OtvHFpg" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.6★ · Japanese food court · Mar Vista</div>
+        <div class="place-desc">Japanese supermarket + 5–6 stall food court. Udon, ramen, curry, tempura, sushi. ~10 min from Sawtelle.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 9am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Free large lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tokyo Fast Food</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ-aINs2m7woARy8lcLOmL5mY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag tip">Tip</span> · 4.6★</div>
+        <div class="place-desc">Pork katsu curry, ginger pork, chicken karaage. Combo plate under $14.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Sat 11am–8pm (closed Sun)</div>
+        <div class="parking"><strong>Parking:</strong> Free dedicated lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Sweetfin Poke Venice</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJR7uQYMG7woAR1wePBZbZUqI" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac">♿ Celiac-safe</span> · 4.2★ · Build-your-own poke</div>
+        <div class="place-desc">Build-your-own poke bowls. Entire menu is gluten-free.</div>
+        <div class="place-note"><strong>Jayden:</strong> all menu items GF.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Abbot Kinney street parking. Waymo recommended.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Katsu Bar (Santa Monica)</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJB3fVEH27woARy-55a_BPp4s" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.6★ · Katsu sandwich</div>
+        <div class="place-desc">Katsu sandwiches and waffle fries. $9.99 bowls.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Free lot next to restaurant.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="f-dtla">
+      <h2>DTLA</h2>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Grand Central Market <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ53JDjkvGwoAR2NMG6_1OnUg" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · 4.5★ · Historic food hall</div>
+        <div class="place-desc">DTLA food market. Tacos, oysters, dumplings, fresh fruit. Adjacent to The Broad.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 8am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Validated garage at Hill St ~$3 first 90min. DTLA Waymo recommended on weekends.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Holbox <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJMc9-jgrIwoARvFaE32ZlJzA" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.8★ · Mexican seafood</div>
+        <div class="place-desc">Counter-service Michelin Bib mariscos inside Mercado La Paloma. LA Times 2023 Restaurant of the Year. Ceviche mixto, scallop aguachile, kanpachi tostada, octopus tacos. Lunch lines 20-30 min.</div>
+        <div class="place-note"><strong>Jayden:</strong> ceviche, aguachile, tostadas (corn) are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Sun 11am–8pm (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Free Mercado La Paloma lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Komal <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJN2ZjSwDJwoARKK1-GW6NSg4" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · <span class="tag michelin">Bib Gourmand</span> · 4.6★ · Masa Mexican</div>
+        <div class="place-desc">Masa-focused Mexican from Holbox alums. Best corn tortillas in LA. Tacos sonia, suadero, costilla (skirt steak), brisket tacos, mushroom quesadilla, elote loaf dessert. Inside Mercado La Paloma — go here if Holbox line is too long.</div>
+        <div class="place-note"><strong>Jayden:</strong> handmade corn tortillas + grilled meats are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Wed–Fri 11am–9pm, Sat–Sun 10am–9pm (closed Mon–Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Free Mercado La Paloma lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Corporation Food Hall</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJE3DWNDXGwoARI56PN36NZDE" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · 4.5★ · Modern food hall</div>
+        <div class="place-desc">Poke, pasta, breakfast burritos, falafel, Indian. Free lemonade refills. Near the Orpheum.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Fri 8am–8pm, Sat–Sun 9am–8pm</div>
+        <div class="parking"><strong>Parking:</strong> DTLA garages ~$5-15. Waymo often cheaper.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Mercado La Paloma</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJGyYzkgrIwoARoBczR2iUHPY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.6★ · Mexican food hall · near USC</div>
+        <div class="place-desc">Family-owned eateries in a Mexican market. Holbox + Komal both inside.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 9am–9pm (10pm Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Free dedicated lot.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Philippe The Original <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJd9NcMVvGwoARpVcjtJfZBQo" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.6★ · French dip · since 1908</div>
+        <div class="place-desc">Original French dip sandwich (claims invention). $0.46 coffee. Old-school sawdust-on-floor diner. Beef French dip, double pastrami sandwich, pickled beets, potato salad. Walk from Union Station.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 6am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Free dedicated lot — rare DTLA win.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Mariscos 2 Amigos <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJXyfWJdrHwoARUEvFXMiFWgg" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.9★ · Mexican seafood truck</div>
+        <div class="place-desc">Sunset Blvd food truck. Aguachiles, ceviche tostadas, golden shrimp tacos, fish tacos. Tables and chairs under tents. Pure street food.</div>
+        <div class="place-note"><strong>Jayden:</strong> ceviche, aguachile, corn tortilla tacos are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–9pm</div>
+        <div class="parking"><strong>Parking:</strong> Sidewalk street parking, usually findable on Sunset.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="f-farther">
+      <h2>Worth the Drive — Tacos &amp; Late Night</h2>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Leo's Tacos Truck (La Brea) <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJvyR2GP64woARi52Ja30IGjc" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.5★ · Al pastor truck</div>
+        <div class="place-desc">Iconic LA taco truck in a gas station parking lot. Al pastor on the trompo with pineapple, $2.20 tacos, California burrito. Also at Sunset Blvd, La Cienega, Hollywood — La Brea is OG and biggest. Self-serve salsa bar.</div>
+        <div class="place-note"><strong>Jayden:</strong> corn tortilla tacos + grilled meats are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 10am–2am (3:30am Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Gas station lot at La Brea location — free, fast turnover.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Carnitas el Momo <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJecqMJuLFwoARkvNfe3NHxek" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.6★ · Carnitas · Monterey Park</div>
+        <div class="place-desc">Real-deal Michoacán-style carnitas — moist, crispy edges. Mixed family meal by the pound, comes with tortillas and salsa. Maciza, buche, burnt ends. Sells out by 5pm. ~25 min from central LA.</div>
+        <div class="place-note"><strong>Jayden:</strong> corn tortillas + plain carnitas are GF.</div>
+        <div class="hours"><strong>Hours:</strong> Wed–Sun 8am–5pm (closed Mon–Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Free lot.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="sub-view sub-dessert" style="display:none;">
+
+    <section class="nbhd" id="d-sawtelle">
+      <h2>Sawtelle (matcha cluster)</h2>
+      <p class="nbhd-blurb">All walkable to each other.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Indigo Cow <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ64QtJQC7woARv2nmyegldKs" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · 4.0★ · Matcha soft serve</div>
+        <div class="place-desc">Matcha soft serve made with Hokkaido milk.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 11am–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Somisomi <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJX4mMxei7woARSGUJLG8EQd0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.6★</div>
+        <div class="place-desc">Matcha soft serve in fish-shaped taiyaki cone (ah-boong) with custard filling.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 12pm–midnight</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Wanderlust Creamery</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJX2upPse7woARobKLHqr3eNA" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · 4.6★ · Asian-flavor scoops</div>
+        <div class="place-desc">Scoop ice cream — matcha, ube, hojicha, mango sticky rice, black sesame Japanese Neapolitan. Vegan options.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 12pm–10pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Bonsai Coffee &amp; Bar</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ_-Eb1R67woAR-PhKp3x-_DY" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.4★ · Multi-flavor matcha</div>
+        <div class="place-desc">Wide variety: pandan, coconut, hojicha latte. Cream top option. Pork &amp; shrimp dumplings on the menu too. Earl Grey matcha latte.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 7am–8pm</div>
+        <div class="parking"><strong>Parking:</strong> Free building garage (ask for code).</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Chitchat Coffee + Matcha</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJtXxpC9m7woARvtBwmSj12gM" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag notip">No tip</span> · 4.5★</div>
+        <div class="place-desc">Sit-down matcha cafe. Matcha sourced from Kagoshima. Cereal milk latte, strawberry macadamia matcha.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 7:30am–4pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Sawtelle street parking.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="d-littletokyo">
+      <h2>Little Tokyo / DTLA</h2>
+      <p class="nbhd-blurb">Pair with The Broad / Grand Central Market.</p>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Midori Matcha Cafe <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ-V9i9UjGwoARglbbGlqYwUc" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.4★ · Matcha soft serve</div>
+        <div class="place-desc">Organic ceremonial-grade matcha soft serve. $7/cup.</div>
+        <div class="hours"><strong>Hours:</strong> Mon–Thu 11am–7pm, Fri 11am–9pm, Sat 10am–9pm, Sun 10am–8pm</div>
+        <div class="parking"><strong>Parking:</strong> Little Tokyo Mall garage ~$2 first hour.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Tea Master Matcha Cafe <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJkYVeWzjGwoAR0_u9_r-SS9A" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.8★</div>
+        <div class="place-desc">Ceremonial-grade matcha from Uji, Japan. Matcha ice cream, traditional setting.</div>
+        <div class="hours"><strong>Hours:</strong> Tue–Thu, Sun 12pm–5pm, Fri–Sat 12pm–8pm (closed Mon)</div>
+        <div class="parking"><strong>Parking:</strong> Free street on Spring St (skip the paid garages).</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="d-ktown">
+      <h2>Koreatown</h2>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">rōk coffee and tea</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ1y8t6F25woARtAIrYszVijs" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.2★ · Specialty matcha</div>
+        <div class="place-desc">Top-rated matcha in Ktown per Beli. Matcha duo, mugwort matcha, strawberry shortcake matcha. Zen interior with cherry blossom tree.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 8am–10pm (11pm Fri/Sat)</div>
+        <div class="parking"><strong>Parking:</strong> Street + valet next door.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Bumsan Organic Milk Bar</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJmWPV-Zq4woARTvAL7m0lLxI" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$</span> · <span class="tag notip">No tip</span> · 4.6★ · Korean soft serve</div>
+        <div class="place-desc">Soft serve flavors: Korean coffee, milk, taro, fruity pebbles.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 12pm–11pm</div>
+        <div class="parking"><strong>Parking:</strong> Street + small lot.</div>
+      </div>
+    </section>
+
+    <section class="nbhd" id="d-westside">
+      <h2>Westside</h2>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Couplet Coffee</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJPZfeQNmlwoARHslmVp0n31s" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · 4.7★ · Santa Monica</div>
+        <div class="place-desc">Big new Westside cafe. Double matcha strawberry dream, café de olla americano with cream top, caprese sandwich. Multiple seating options indoor/outdoor.</div>
+        <div class="hours"><strong>Hours:</strong> Daily 7:30am–7pm</div>
+        <div class="parking"><strong>Parking:</strong> Tough Santa Monica street parking. Public garages ~$2/hr first 2hrs free.</div>
+      </div>
+
+      <div class="place">
+        <div class="place-header"><div class="place-name">Sinners &amp; Saints Desserts <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ_3Sk0426woARBP4LgKI_QR0" target="_blank">📍 Map</a></div>
+        <div class="place-meta"><span class="price">$$</span> · <span class="tag tip">Tip</span> · <span class="tag celiac-friendly">♿ Celiac-friendly</span> · 4.7★</div>
+        <div class="place-desc">Venice dessert spot with dedicated GF options — dairy-free/GF chocolate cupcake, tres leches, cheesecake. Off Abbot Kinney.</div>
+        <div class="hours"><strong>Hours:</strong> Wed–Sun 5pm–9pm (closed Mon–Tue)</div>
+        <div class="parking"><strong>Parking:</strong> Tough Abbot Kinney street parking. Waymo recommended.</div>
+      </div>
+    </section>
+
+  </div>
+
+  </main>
+</div>
+
+<div class="view" id="view-free">
+
+  <div class="nbhd-nav">
+    <a href="#fr-events">Events &amp; Markets</a>
+    <a href="#fr-griffith">Griffith</a>
+    <a href="#fr-westside">Westside</a>
+    <a href="#fr-ucla">UCLA</a>
+    <a href="#fr-dtla">DTLA</a>
+    <a href="#fr-midcity">Mid-City</a>
+    <a href="#fr-malls">Malls</a>
+  </div>
+
+  <main>
+
+  <div class="legend">
+    <div class="legend-title">All free or low-cost</div>
+    <div class="legend-row">Most are admission-free. Parking fees noted on each card.</div>
+  </div>
+
+  <section class="nbhd" id="fr-events">
+    <h2>Events &amp; Markets During Your Stay</h2>
+    <p class="nbhd-blurb">June 30 – July 3, 2026</p>
+
+    <div class="events-callout">
+      <strong>Heads up:</strong> July 4 is the day after they leave. July 3 = pre-holiday traffic + restaurant reservations heavy across LA, especially near beach areas. Plan beach trips for earlier in the visit if possible.
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Santa Monica Farmers Market <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJHQRSg8-kwoAREWaQ-dgsa74" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE · Wed 7/1 · downtown SM</div>
+      <div class="place-desc">Where LA chefs shop. Considered one of the best farmers markets in California. Wednesday market has fewer crowds than Saturday/Sunday options. Two blocks from the ocean. Catch this on Wednesday morning then walk to the pier.</div>
+      <div class="hours"><strong>Hours:</strong> Wed + Sat 8am–1pm only</div>
+      <div class="parking"><strong>Parking:</strong> Metered street + Santa Monica Place garages (first 90 min free with validation).</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">FoodieLand Festival at Rose Bowl</div><a class="map-link" href="https://www.google.com/maps/search/Rose+Bowl+Stadium+Pasadena" target="_blank">📍 Map</a></div>
+      <div class="place-meta">$ entry · Fri 7/3 – Sun 7/5 · Pasadena</div>
+      <div class="place-desc">Food festival with hundreds of vendors at Rose Bowl Stadium. Friday opening overlaps with the family's last evening. ~30 min drive from central LA.</div>
+      <div class="hours"><strong>Hours:</strong> Festival hours TBD — check website</div>
+      <div class="parking"><strong>Parking:</strong> Rose Bowl event parking.</div>
+    </div>
+  </section>
+
+  <section class="nbhd" id="fr-griffith">
+    <h2>Hollywood Hills</h2>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Griffith Observatory <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJywjU6WG_woAR3NrWwrEH_3M" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE · Planetarium $10</div>
+      <div class="place-desc">Planetarium, telescopes, Hollywood sign and skyline views. Get there 1hr before sunset. DASH bus from Vermont/Sunset Metro available.</div>
+      <div class="hours"><strong>Hours:</strong> Tue–Fri 12pm–10pm, Sat–Sun 10am–10pm (closed Mon)</div>
+      <div class="parking"><strong>Parking:</strong> $10/hr at observatory lot, often full. Free lots at base of mountain + hike up. Or take the DASH bus.</div>
+    </div>
+  </section>
+
+  <section class="nbhd" id="fr-westside">
+    <h2>Westside / Beach</h2>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Venice Beach Boardwalk</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJsyUr_9y7woARG6pTv7ogvu0" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE</div>
+      <div class="place-desc">Skate park, Muscle Beach, murals, vendors, performers. Best in morning before crowds.</div>
+      <div class="hours"><strong>Hours:</strong> Open all day</div>
+      <div class="parking"><strong>Parking:</strong> $15-25 beach lots. Mornings cheaper. Waymo often easier.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Abbot Kinney Boulevard</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJHzuO0b-6woARgRnwq-V1jJ4" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE to walk</div>
+      <div class="place-desc">Walkable Venice strip with boutiques and cafes. First Friday of each month: food truck night. Sweetfin Poke and Sinners &amp; Saints are on this route.</div>
+      <div class="hours"><strong>Hours:</strong> Storefronts vary, generally 10am–9pm</div>
+      <div class="parking"><strong>Parking:</strong> Tough metered street parking. Waymo recommended.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Santa Monica Pier</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJm6deTdekwoARTY_RzhoRms0" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE pier · rides extra</div>
+      <div class="place-desc">Pier walk is free. Sunset views, Route 66 end sign, beach trail alongside. Pacific Park rides cost extra.</div>
+      <div class="hours"><strong>Hours:</strong> Daily 6am–10pm</div>
+      <div class="parking"><strong>Parking:</strong> Pier deck $15-25. SM Place garage cheaper (first 90min free) + 5 min walk.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">The Getty Center <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJbzYnQte8woARJaqqFVpKeNo" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE admission · reserve online</div>
+      <div class="place-desc">Hilltop museum. Tram ride up, sweeping views, gardens, European art. Half-day visit. Reservations needed.</div>
+      <div class="hours"><strong>Hours:</strong> Tue–Sun 10am–5:30pm (closed Mon)</div>
+      <div class="parking"><strong>Parking:</strong> $25/day at the only lot. Required.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">The Getty Villa <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJBw1wGumjwoARsKRsr2WJ-eQ" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE admission · reserve online · Pacific Palisades</div>
+      <div class="place-desc">Roman villa replica with Greek/Roman/Etruscan antiquities. Right on PCH overlooking the ocean. Different museum than the Getty Center — both are free, both worth visiting. Self-guided audio tour via QR code.</div>
+      <div class="hours"><strong>Hours:</strong> Wed–Mon 10am–5pm (closed Tue)</div>
+      <div class="parking"><strong>Parking:</strong> $25/day. Required. Reservations include parking time slot.</div>
+    </div>
+  </section>
+
+  <section class="nbhd" id="fr-ucla">
+    <h2>UCLA / Westwood</h2>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Royce Hall + UCLA Campus</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJgQwZDYm8woARj4pimy-8nlw" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE</div>
+      <div class="place-desc">Romanesque architecture, sculpture garden, library. Visitor lot available near Sculpture Garden.</div>
+      <div class="hours"><strong>Hours:</strong> Campus open daily, buildings vary</div>
+      <div class="parking"><strong>Parking:</strong> UCLA visitor lots ~$15/day. Park once, walk campus + Westwood Village.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Hammer Museum <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ9SNj34G8woARHOdEq52UX6k" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE</div>
+      <div class="place-desc">Free contemporary art museum on Wilshire, part of UCLA. Rotating exhibitions, sculpture garden, Japanese woodblock prints. Lulu restaurant downstairs.</div>
+      <div class="hours"><strong>Hours:</strong> Tue–Sun 11am–6pm (closed Mon)</div>
+      <div class="parking"><strong>Parking:</strong> $8 with validation in Hammer garage.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Fowler Museum at UCLA</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJWfrRvoa8woAR9tI9K86nBts" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE</div>
+      <div class="place-desc">Free museum on UCLA campus. Diverse world cultures collection — African ironwork, silver collection, Armenian Latin, mariachi bands at events.</div>
+      <div class="hours"><strong>Hours:</strong> Wed–Sun 12pm–5pm (closed Mon–Tue)</div>
+      <div class="parking"><strong>Parking:</strong> UCLA Lot 4 ~$9 for 2hrs.</div>
+    </div>
+  </section>
+
+  <section class="nbhd" id="fr-dtla">
+    <h2>DTLA</h2>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">The Broad <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJXaYsEk3GwoARvx7RKBUE8Zg" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE · reserve online</div>
+      <div class="place-desc">Free contemporary art museum. Basquiat, Warhol, Murakami, Koons' Rabbit. Advance reservations recommended.</div>
+      <div class="hours"><strong>Hours:</strong> Tue–Sun 11am–5pm (closed Mon)</div>
+      <div class="parking"><strong>Parking:</strong> Broad garage ~$15. Validated parking is gone post-pandemic.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">MOCA <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJc9UqAiXHwoARRktIsv23_aI" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE</div>
+      <div class="place-desc">Contemporary art museum across the street from The Broad. More experimental and abstract — pair both for a half day.</div>
+      <div class="hours"><strong>Hours:</strong> Tue–Sun 11am–5pm (closed Mon)</div>
+      <div class="parking"><strong>Parking:</strong> Use The Broad garage or DTLA on-street.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Grand Central Market</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ53JDjkvGwoAR2NMG6_1OnUg" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE to walk · food $$</div>
+      <div class="place-desc">Free to walk through. 2-min walk from The Broad.</div>
+      <div class="hours"><strong>Hours:</strong> Daily 8am–9pm</div>
+      <div class="parking"><strong>Parking:</strong> Validated garage at Hill St ~$3 first 90min.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">California Science Center <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ21yHTgjIwoARcrUbrsffOB4" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE · IMAX extra · Exposition Park</div>
+      <div class="place-desc">Free science museum. Aquarium, ecosystems, sports interactive (batting cage, basketball). IMAX theater extra cost. Near USC. Space Shuttle Endeavour exhibit may still be under renovation.</div>
+      <div class="hours"><strong>Hours:</strong> Daily 10am–5pm</div>
+      <div class="parking"><strong>Parking:</strong> $20 lot. Free street near Exposition Park can work.</div>
+    </div>
+  </section>
+
+  <section class="nbhd" id="fr-midcity">
+    <h2>Mid-City</h2>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">La Brea Tar Pits</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ_yD1_SK5woARmWLyCit3znQ" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE outdoor · museum costs extra</div>
+      <div class="place-desc">Outdoor tar pits and grounds. Active fossil excavation. Adjacent to LACMA.</div>
+      <div class="hours"><strong>Hours:</strong> Daily 9:30am–5pm</div>
+      <div class="parking"><strong>Parking:</strong> Park lot $15. Street + bike paths free.</div>
+    </div>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">The Original Farmers Market + The Grove <span class="star">★</span></div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJmeuOVTC5woARRgUknn4XqXE" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE to walk · food $$</div>
+      <div class="place-desc">Two adjacent destinations — combine into one trip. Original Farmers Market (since 1934) is the historic food hall. The Grove next door is a Disney-esque outdoor mall with fountain, dancing waters, shops, movie theater. Free trolley runs between them.</div>
+      <div class="hours"><strong>Hours:</strong> Mon–Sat 9am–9pm, Sun 10am–8pm</div>
+      <div class="parking"><strong>Parking:</strong> Free first 2 hours w/ validation, then ~$4/hr.</div>
+    </div>
+  </section>
+
+  <section class="nbhd" id="fr-malls">
+    <h2>Outdoor Malls</h2>
+    <p class="nbhd-blurb">Free to walk, AC if needed.</p>
+
+    <div class="place">
+      <div class="place-header"><div class="place-name">Westfield Century City</div><a class="map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJhcGq9Iy7woARs8VXy7WsEZ0" target="_blank">📍 Map</a></div>
+      <div class="place-meta">FREE to walk · luxury mall</div>
+      <div class="place-desc">Outdoor luxury mall. Eataly, Nordstrom, Apple, restaurants, movie theater. Cha Cha Matcha is here. Live music in open-air area at peak times. Walking distance to UCLA-area.</div>
+      <div class="hours"><strong>Hours:</strong> Mon–Sat 10am–9pm, Sun 11am–8pm</div>
+      <div class="parking"><strong>Parking:</strong> Garage paid (~$4/hr, no validation). Westwood Village garages are cheaper if walking.</div>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  Curated for Uncle's family · LA Food &amp; Sights Guide
+</footer>
+
+<script>
+  const modeButtons = document.querySelectorAll('.mode-tabs button');
+  const views = document.querySelectorAll('.view');
+  modeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modeButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.mode;
+      views.forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + mode).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const subButtons = document.querySelectorAll('.sub-tabs button');
+  const subViews = document.querySelectorAll('.sub-view');
+  const navsBySub = { sitdown: 'nav-sitdown', fast: 'nav-fast', dessert: 'nav-dessert' };
+  subButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      subButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const sub = btn.dataset.sub;
+      subViews.forEach(v => v.style.display = 'none');
+      document.querySelector('.sub-' + sub).style.display = 'block';
+      Object.values(navsBySub).forEach(id => { document.getElementById(id).style.display = 'none'; });
+      document.getElementById(navsBySub[sub]).style.display = 'block';
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
